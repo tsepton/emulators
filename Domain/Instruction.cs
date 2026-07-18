@@ -5,7 +5,7 @@ namespace chip.domain;
 
 public abstract class Instruction
 {
-    protected int value;
+    protected ushort value;
 
     public required string Hex
     {
@@ -13,7 +13,7 @@ public abstract class Instruction
         init
         {
             field = value;
-            this.value = Convert.ToInt16(value);
+            this.value = Convert.ToUInt16(value, 16);
         }
     }
 
@@ -23,12 +23,12 @@ public abstract class Instruction
 
     public static Instruction Get(string hex)
     {
-        var opcode = Convert.ToInt16(hex);
+        ushort opcode = Convert.ToUInt16(hex, 16);
 
         var firstNibble = opcode >> 12 & 0xF;
         var lastNibble = opcode & 0xF;
 
-        return opcode switch
+        return firstNibble switch
         {
             0x0 => new ClearScreen { Hex = hex },
             0x1 => new Jump { Hex = hex },
